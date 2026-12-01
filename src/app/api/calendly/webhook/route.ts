@@ -64,7 +64,7 @@ export async function POST(request: NextRequest) {
 
       // Parse custom questions
       const customAnswers: Record<string, string> = {};
-      questions.forEach((qa: any) => {
+      questions.forEach((qa: { question?: string; answer?: string }) => {
         if (qa.question) {
           const questionKey = qa.question.toLowerCase().replace(/[^a-z0-9]+/g, '_');
           customAnswers[questionKey] = qa.answer || '';

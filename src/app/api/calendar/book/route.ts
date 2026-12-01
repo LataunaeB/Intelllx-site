@@ -98,9 +98,8 @@ export async function POST(request: NextRequest) {
     }
 
     // Create calendar event
-    const event: Record<string, any> = {
+    const event: import('googleapis').calendar_v3.Schema$Event = {
       summary: meetingTitle,
-      description: meetingDescription,
       start: {
         dateTime: startTime,
         timeZone: 'America/Los_Angeles', // Adjust timezone as needed
@@ -124,6 +123,7 @@ export async function POST(request: NextRequest) {
         // Add Zoom meeting details to description
         description: `${meetingDescription}\n\nZoom Meeting Details:\nJoin URL: ${zoomMeeting.join_url}${zoomMeeting.password ? `\nPassword: ${zoomMeeting.password}` : ''}`,
       } : {
+        description: meetingDescription,
         // Use Google Meet if Zoom failed or not configured
         conferenceData: {
           createRequest: {
@@ -189,6 +189,13 @@ export async function POST(request: NextRequest) {
         })} ${Intl.DateTimeFormat('en-US', { timeZoneName: 'short', timeZone: timezone }).format(start).split(' ').pop()}`;
 
         const calendarLink = response.data.htmlLink as string | undefined;
+        const toUtcStamp = (d: Date) =>
+          d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const dtStamp = toUtcStamp(new Date());
+        const dtStart = toUtcStamp(new Date(startTime));
+        const dtEnd = toUtcStamp(new Date(endTime));
+        const uid = `intelllx-${response.data.id || Date.now()}@intelllx.com`;
+
         // Build Google Calendar "Add" link as a template URL
         const gcalAddUrl = `https://www.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(meetingTitle)}&dates=${dtStart}/${dtEnd}&details=${encodeURIComponent(meetingDescription || '')}%0AJoin%20link:%20${encodeURIComponent(meetingLink)}&location=${encodeURIComponent(meetingLink)}&ctz=America/Los_Angeles`;
         // Build an absolute ICS download URL for Apple/Outlook users
@@ -292,17 +299,11 @@ When: ${displayDate}, ${displayTime}
 Meeting type: ${meetingType}
 Join link: ${meetingLink}
 ${meetingDescription ? `\nNotes:\n${meetingDescription}\n` : ''}
-Add to calendar: ${addToCalendarUrl || meetingLink}
+Add to calendar: ${gcalAddUrl || meetingLink}
         `.trim();
 
         const resend = new Resend(resendApiKey);
         // Build universal .ics calendar attachment
-        const toUtcStamp = (d: Date) =>
-          d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-        const dtStamp = toUtcStamp(new Date());
-        const dtStart = toUtcStamp(new Date(startTime));
-        const dtEnd = toUtcStamp(new Date(endTime));
-        const uid = `intelllx-${response.data.id || Date.now()}@intelllx.com`;
         const organizerEmail = ccEmail;
         const safeDescription = (meetingDescription || '')
           .replace(/\r?\n/g, '\\n')
@@ -360,7 +361,7 @@ END:VCALENDAR`;
     console.error('Calendar booking error:', error);
     const errorMessage = error instanceof Error ? error.message : 'Failed to create calendar event';
     const errorDetails = error instanceof Error && 'response' in error 
-      ? (error as any).response?.data 
+      ? (error as Error & { response?: { data?: unknown } }).response?.data 
       : null;
     
     return NextResponse.json(

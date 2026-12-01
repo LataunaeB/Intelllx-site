@@ -505,7 +505,7 @@ export default function Contact() {
                       </select>
                     </div>
                   </div>
-                  <p className="text-xs text-gray-400 mt-2">Available: Monday-Friday, 9am-6pm PST. Select your preferred time and we'll send you a Calendly link to confirm.</p>
+                  <p className="text-xs text-gray-400 mt-2">Available: Monday-Friday, 9am-6pm PST. Select your preferred time and we&apos;ll send you a Calendly link to confirm.</p>
                 </div>
 
                 {/* Submit Button */}

@@ -304,7 +304,7 @@ ${formData.situation}`;
                       Join Meeting
                     </a>
                     <p className="text-xs text-gray-400">
-                      You'll receive an email with all meeting details and calendar invite.
+                      You&apos;ll receive an email with all meeting details and calendar invite.
                     </p>
                   </div>
                 )}
@@ -553,7 +553,7 @@ ${formData.situation}`;
                     {/* What You Need */}
                     <div>
                       <label className="block text-xs font-semibold text-gray-300 mb-1.5 uppercase tracking-wider">
-                        What's Your Biggest Priority Right Now *
+                        What&apos;s Your Biggest Priority Right Now *
                       </label>
                       <select
                         name="priority"
@@ -616,7 +616,7 @@ ${formData.situation}`;
                         {isBooking ? "Booking..." : `Book ${selectedSlot.displayTime} Call`}
                       </button>
                       <p className="text-xs text-gray-500 text-center mt-2">
-                        You'll receive a calendar invite with Zoom/Google Meet link automatically.
+                        You&apos;ll receive a calendar invite with Zoom/Google Meet link automatically.
                       </p>
                     </div>
                   </form>

@@ -61,10 +61,14 @@ class ZoomAPI {
         }
       );
 
-      this.accessToken = response.data.access_token;
+      const token = response.data.access_token;
+      if (typeof token !== 'string' || !token.trim()) {
+        throw new Error('Zoom returned an invalid access token');
+      }
+      this.accessToken = token;
       this.tokenExpiry = Date.now() + (response.data.expires_in * 1000) - 60000; // 1 minute buffer
 
-      return this.accessToken;
+      return token;
     } catch (error: unknown) {
       console.error('Failed to get Zoom access token:', error);
       const errorData = error as { response?: { data?: unknown } };

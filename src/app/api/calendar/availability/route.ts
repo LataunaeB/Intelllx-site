@@ -135,7 +135,7 @@ export async function GET(request: NextRequest) {
       const slotEnd = new Date(slot.endTime);
 
       // Check if slot overlaps with any busy period
-      const isBusy = busyPeriods.some((busy: { start?: string; end?: string }) => {
+      const isBusy = busyPeriods.some((busy) => {
         if (!busy.start || !busy.end) return false;
         
         const busyStart = new Date(busy.start);

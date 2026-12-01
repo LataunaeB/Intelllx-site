@@ -125,7 +125,7 @@ export default function HowWeBuild() {
           </div>
           
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight mb-6 leading-tight">
-            <span className="text-white">How We'll Build</span>
+            <span className="text-white">How We&apos;ll Build</span>
             <br />
             <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
               Your Custom Chatbot
@@ -257,7 +257,7 @@ export default function HowWeBuild() {
                 Why LeadFlow is Different
               </h2>
               <p className="text-xl text-gray-300 leading-relaxed font-medium">
-                We don't just build a chatbot → we build your AI sales assistant
+                We don&apos;t just build a chatbot → we build your AI sales assistant
               </p>
             </div>
 

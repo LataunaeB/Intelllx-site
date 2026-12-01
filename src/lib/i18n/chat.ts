@@ -147,7 +147,7 @@ export type ChatTranslations = {
   awayMessage: string;
   downloadTranscript: string;
   timeoutMessage: string;
-  quickReplies: QuickReply[];
+  quickReplies: readonly QuickReply[];
 };
 
 export const SUPPORTED_LANGUAGES: { code: SupportedLanguage; name: string; flag: string }[] = [
@@ -165,7 +165,7 @@ const STORAGE_KEY = 'chat_lang';
  * Get translations for a specific language
  */
 export function getTranslations(lang: SupportedLanguage): ChatTranslations {
-  return CHAT_I18N[lang] as ChatTranslations || CHAT_I18N.en as ChatTranslations;
+  return CHAT_I18N[lang] || CHAT_I18N.en;
 }
 
 /**

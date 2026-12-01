@@ -1175,7 +1175,7 @@ export default function LeadFlowChatbot() {
               <div className="border-t border-gray-200 pt-4">
                 <div className="mb-3">
                   <h5 className="font-medium text-gray-900 mb-2">Google Calendar Direct Booking</h5>
-                  <p className="text-sm text-gray-600">Fill out your details and I'll create the calendar event directly in your Google Calendar.</p>
+                  <p className="text-sm text-gray-600">Fill out your details and I&apos;ll create the calendar event directly in your Google Calendar.</p>
                 </div>
                 <form onSubmit={handleCalendarBooking} className="space-y-4">
                   <input
