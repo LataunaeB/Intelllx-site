@@ -1,11 +1,11 @@
 
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import { ArrowUpRight } from "lucide-react";
-import { site } from "@/config/site";
+import ContactModal from "./ContactModal";
 
 const LiquidMetalScene = dynamic(
   () => import("./LiquidMetalScene"),
@@ -14,6 +14,7 @@ const LiquidMetalScene = dynamic(
 
 export default function SignatureExperience() {
   const scene = useRef<HTMLDivElement>(null);
+  const [contactOpen, setContactOpen] = useState(false);
 
   return (
     <div
@@ -105,13 +106,28 @@ export default function SignatureExperience() {
             A new experience is coming.
           </p>
 
-          <a
+          <button
+            type="button"
             className="signature-contact"
-            href={`mailto:${site.email}?subject=INTELLLX%20Project%20Inquiry`}
+            onClick={() => setContactOpen(true)}
+            aria-haspopup="dialog"
+            style={{
+              background: "transparent",
+              borderTop: 0,
+              borderLeft: 0,
+              borderRight: 0,
+              cursor: "pointer",
+              fontFamily: "inherit",
+            }}
           >
             <span>Get in Touch</span>
             <ArrowUpRight size={19} />
-          </a>
+          </button>
+
+          <ContactModal
+            open={contactOpen}
+            onClose={() => setContactOpen(false)}
+          />
         </div>
       </section>
 
