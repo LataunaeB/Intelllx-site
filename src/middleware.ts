@@ -2,6 +2,20 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
+
+  const pathname = request.nextUrl.pathname;
+
+  if (pathname === "/api/contact") {
+    return NextResponse.next();
+  }
+
+  if (pathname === "/api" || pathname.startsWith("/api/")) {
+    return NextResponse.json(
+      { error: "Service temporarily unavailable." },
+      { status: 403 }
+    );
+  }
+
   if (request.nextUrl.pathname === "/") {
     return NextResponse.next();
   }
@@ -14,6 +28,7 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
+    "/api/:path*",
     "/about/:path*",
     "/services/:path*",
     "/pricing/:path*",
